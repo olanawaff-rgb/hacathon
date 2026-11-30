@@ -51,8 +51,8 @@ CMD_STYLE = {  # icon, colour, severity
 SEV_COLORS = {"action": "#C62828", "warning": "#E65100", "notice": "#F9A825", "info": "#546E7A"}
 LED_COLORS = {"soft_white": "#FFF8E1", "amber": "#FFB300", "dim_purple": "#9C6ADE", "off": "#3A3F47"}
 
-PAGES = ["overview", "live", "alerts", "sqi", "personal", "valid", "honesty"]
-PAGE_KEYS = {"overview": "nav_overview", "live": "nav_live", "alerts": "nav_alerts", "sqi": "nav_sqi",
+PAGES = ["overview", "live", "app", "alerts", "sqi", "personal", "valid", "honesty"]
+PAGE_KEYS = {"overview": "nav_overview", "live": "nav_live", "app": "nav_app", "alerts": "nav_alerts", "sqi": "nav_sqi",
              "personal": "nav_personal", "valid": "nav_valid", "honesty": "nav_honesty"}
 SPEEDS = [1, 2, 5, 10, 20, 30, 60]
 SVG_ANIM = """
@@ -368,6 +368,56 @@ h1, h2, h3 { letter-spacing: 0 !important; }
 .nb-hb-legend { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; font-size: .82rem; color: #455A64; }
 .nb-hb-legend b { display: block; font-size: .92rem; color: #1A2733; }
 
+/* companion phone mock-ups */
+.ph-wrap { display: flex; gap: 34px; justify-content: center; flex-wrap: wrap; margin: 1.2rem 0 .4rem 0; }
+.ph-col { display: flex; flex-direction: column; align-items: center; }
+.ph { width: 300px; height: 620px; background: #F6F7FB; border: 11px solid #15181E; border-radius: 46px; position: relative;
+  overflow: hidden; box-shadow: 0 18px 40px rgba(16,24,40,.22); display: flex; flex-direction: column; }
+.ph-notch { position: absolute; top: 6px; left: 50%; transform: translateX(-50%); width: 92px; height: 24px; background: #15181E; border-radius: 14px; z-index: 2; }
+.ph-status { display: flex; justify-content: space-between; padding: 8px 20px 4px 20px; font-size: 11px; font-weight: 700; color: #1A2733; font-family: 'Inter', sans-serif !important; direction: ltr; }
+.ph-body { flex: 1; overflow: hidden; padding: 16px 14px 6px 14px; font-size: 13px; color: #1A2733; }
+.ph-tabs { display: flex; justify-content: space-around; border-top: 1px solid #E3E7EE; background: #fff; padding: 6px 4px 12px 4px; }
+.ph-tab { font-size: 10.5px; color: #90A4AE; text-align: center; display: flex; flex-direction: column; align-items: center; }
+.ph-tab span { font-size: 17px; filter: grayscale(1); opacity: .6; }
+.ph-tab.on { color: #C62828; font-weight: 800; }
+.ph-tab.on span { filter: none; opacity: 1; }
+.ph-cap { margin-top: 12px; font-weight: 800; font-size: 1.05rem; color: #37474F; }
+.ph-h1 { font-size: 19px; font-weight: 800; margin-bottom: 2px; }
+.ph-sub { font-size: 12px; color: #78909C; margin-bottom: 8px; }
+.ph-ring { width: 150px; height: 150px; border-radius: 50%; border: 10px solid #ccc; margin: 6px auto 10px auto; background: #fff;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; transition: border-color .5s; }
+.ph-ring .ic { font-size: 34px; line-height: 1.2; }
+.ph-ring .nm { font-size: 22px; font-weight: 800; line-height: 1.4; }
+.ph-ring .lb { font-size: 11px; color: #90A4AE; }
+.ph-banner { display: flex; align-items: center; gap: 10px; border-radius: 14px; padding: 8px 10px; margin-bottom: 8px; font-size: 12.5px; line-height: 1.45; }
+@keyframes ph-breathe { 0%,100% { transform: scale(.6); } 40% { transform: scale(1); } }
+.ph-breath { width: 30px; height: 30px; border-radius: 50%; flex: none; animation: ph-breathe 10s ease-in-out infinite; opacity: .85; }
+.ph-band { border-radius: 10px; padding: 6px 10px; font-size: 12px; font-weight: 700; margin-bottom: 8px; }
+.ph-band.ok { background: #E8F5E9; color: #2E7D32; }
+.ph-band.bad { background: #FFF3E0; color: #E65100; }
+.ph-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 8px; }
+.ph-stats div { background: #fff; border-radius: 12px; padding: 7px 4px; text-align: center; border: 1px solid #E8EBF0; }
+.ph-stats b { display: block; font-size: 18px; }
+.ph-stats span { font-size: 10.5px; color: #78909C; }
+.ph-card { background: #fff; border-radius: 14px; padding: 9px 11px; border: 1px solid #E8EBF0; margin-bottom: 8px; }
+.ph-lbl { font-size: 11.5px; color: #78909C; font-weight: 700; margin-bottom: 4px; }
+.ph-note { background: #fff; border-radius: 14px; padding: 8px 10px; margin: 7px 0; border: 1px solid #E8EBF0; border-inline-start: 5px solid #999; }
+.ph-note.new { box-shadow: 0 0 0 2px #FFCDD2; }
+.ph-note-h { display: flex; justify-content: space-between; gap: 6px; font-size: 12px; }
+.ph-time { color: #90A4AE; font-family: 'Inter', sans-serif !important; font-size: 11px; }
+.ph-note-b { font-size: 12px; color: #455A64; margin-top: 3px; line-height: 1.45; }
+.ph-badge { background: #C62828; color: #fff; border-radius: 999px; font-size: 12px; padding: 1px 8px; vertical-align: middle; }
+.ph-empty { text-align: center; color: #90A4AE; margin-top: 120px; font-size: 14px; line-height: 2; }
+.ph-more { text-align: center; color: #90A4AE; font-size: 12px; }
+.ph-donut-row { display: flex; align-items: center; gap: 12px; }
+.ph-donut { width: 96px; height: 96px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center; }
+.ph-donut div { width: 56px; height: 56px; border-radius: 50%; background: #fff; }
+.ph-legend { flex: 1; font-size: 12px; }
+.ph-legend div { display: flex; align-items: center; gap: 6px; margin: 3px 0; }
+.ph-legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; flex: none; }
+.ph-legend b { margin-inline-start: auto; }
+.ph-best { font-size: 15px; font-weight: 800; color: #1565C0; margin-bottom: 4px; }
+.ph-row { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; padding: 2px 0; }
 /* charts, images, sliders and code stay left-to-right in both languages */
 [data-testid="stPlotlyChart"], .stPlotlyChart, [data-testid="stImage"], [data-testid="stSlider"],
 .stCode, [data-testid="stCode"], .nb-ltr { direction: ltr !important; }
@@ -376,7 +426,9 @@ div[data-testid="stSegmentedControl"] button p, [data-testid="stButtonGroup"] bu
 """
     if rtl:
         css += """
-.stApp, .stApp [data-testid="stSidebar"] { direction: rtl; }
+/* RTL only for the content. The outer frame / sidebar section stay LTR, otherwise the
+   collapsed sidebar slides the wrong way and leaves a strip of letters on the page. */
+[data-testid="stMain"], [data-testid="stSidebarUserContent"] { direction: rtl; }
 .stApp [data-testid="stMarkdownContainer"], .stApp h1, .stApp h2, .stApp h3, .stApp label, .stApp p, .stApp li { text-align: right; }
 .stApp [data-testid="stMarkdownContainer"] ul, .stApp [data-testid="stMarkdownContainer"] ol { padding-right: 1.4em; padding-left: 0; }
 .nb-feed-item .raw { text-align: left; }
@@ -587,11 +639,11 @@ def headband_svg(dev: dict, q7: float, q8: float, qp: float) -> str:
 </svg>"""
 
 
-def svg_img(svg: str) -> str:
+def svg_img(svg: str, style: str = "width:100%;max-height:260px") -> str:
     """Embed an SVG as an image (keeps its own animations, and is not touched by the markdown sanitizer)."""
     import base64
     data = base64.b64encode(svg.encode("utf-8")).decode("ascii")
-    return f'<img src="data:image/svg+xml;base64,{data}" style="width:100%;max-height:260px" alt="headband"/>'
+    return f'<img src="data:image/svg+xml;base64,{data}" style="{style}" alt=""/>'
 
 
 def strip_figure(log: pd.DataFrame, t_end: float, upto: float) -> go.Figure:
@@ -697,24 +749,23 @@ def fire_toasts(cmds: list[dict], t0: float, t1: float):
             st.toast(f"**{mmss(c['t'])}** · {cmd_message(c)}", icon=icon)
 
 
-def page_live(sim: dict):
+def replay(sim: dict, body):
+    """Shared replay clock (play / pause / speed / time slider) for the Live and Phone-app pages.
+    `body(row, cur)` draws the page content for the current window."""
     log, cmds = sim["log"], sim["commands"]
     ss = st.session_state
     t_start, t_end = float(log.t.iloc[0]), float(log.t.iloc[-1])
     times = log.t.to_numpy()
     ss["play_t"] = float(np.clip(ss.get("play_t", t_start), t_start, t_end))
-    t_calib = calib_done_t(cmds)
-
-    html(f'<div class="nb-section" style="margin-top:.4rem">{T("live_t")}</div>')
-    st.caption(T("live_intro", minutes=t_end / 60))
+    if ss.get("speed") not in SPEEDS:          # widget state is dropped while another page is shown
+        ss["speed"] = ss.get("_speed", 10)
 
     def on_slider():
         ss["play_t"] = float(ss["live_slider"])
         ss["last_tick"] = time.time()
 
     @st.fragment(run_every=TICK_S if ss.get("playing") else None)
-    def live():
-        # ---- advance the replay clock ------------------------------------
+    def frag():
         if ss.get("playing"):
             now = time.time()
             dt = min(now - ss.get("last_tick", now), 3 * TICK_S)
@@ -730,7 +781,6 @@ def page_live(sim: dict):
         row = log.iloc[k]
         cur = float(row.t)
 
-        # ---- controls ----------------------------------------------------
         c1, c2, c3, c4 = st.columns([1.1, 1.1, 3, 1.4], vertical_alignment="center")
         with c1:
             if st.button(("⏸ " + T("pause")) if ss.get("playing") else ("▶ " + T("play")),
@@ -748,12 +798,25 @@ def page_live(sim: dict):
         with c3:
             st.select_slider(T("speed"), options=SPEEDS, key="speed", format_func=lambda v: f"{v}x",
                              help=T("speed_help", step=nb.STEP_S, fast=(t_end - t_start) / max(SPEEDS)))
+            ss["_speed"] = ss["speed"]
         with c4:
             html(f'<div class="nb-clock nb-ltr">{mmss(cur)}<small>/ {mmss(t_end)}</small></div>')
         ss["live_slider"] = cur
         st.select_slider(T("time"), options=list(times), key="live_slider", format_func=mmss,
                          on_change=on_slider, help=T("time_help"), label_visibility="collapsed")
+        body(row, cur)
 
+    frag()
+
+
+def page_live(sim: dict):
+    log, cmds = sim["log"], sim["commands"]
+    t_end = float(log.t.iloc[-1])
+    t_calib = calib_done_t(cmds)
+    html(f'<div class="nb-section" style="margin-top:.4rem">{T("live_t")}</div>')
+    st.caption(T("live_intro", minutes=t_end / 60))
+
+    def body(row, cur):
         # ---- state, headband, SQI ------------------------------------------
         dev = device_state(cmds, cur)
         mode = "CALIBRATION" if cur < t_calib else dev["mode"]
@@ -807,7 +870,153 @@ def page_live(sim: dict):
             show(f2, "g_heart")
         show(f3, "g_stress")
 
-    live()
+
+    replay(sim, body)
+
+
+# =============================================================================
+# Page 2b: Companion phone app (concept), driven by the same replay clock
+# =============================================================================
+def sparkline_svg(values, color: str, ref: float | None = None) -> str:
+    v = np.asarray([x for x in values if x is not None and not pd.isna(x)], float)
+    w, h, pad = 240, 64, 4
+    if len(v) < 2:
+        return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}"></svg>'
+    lo, hi = float(min(v.min(), 0)), float(max(v.max(), 1))
+    xs = np.linspace(pad, w - pad, len(v))
+    ys = h - pad - (v - lo) / (hi - lo) * (h - 2 * pad)
+    pts = " ".join(f"{x:.1f},{y:.1f}" for x, y in zip(xs, ys))
+    area = f"{pad},{h - pad} " + pts + f" {w - pad},{h - pad}"
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w * 2}" height="{h * 2}">'
+            f'<polygon points="{area}" fill="{color}" opacity=".15"/>'
+            f'<polyline points="{pts}" fill="none" stroke="{color}" stroke-width="2.5" stroke-linejoin="round"/>'
+            f'<circle cx="{xs[-1]:.1f}" cy="{ys[-1]:.1f}" r="4" fill="{color}"/></svg>')
+
+
+def phone(screen_key: str, active: int, inner: str, clock: str) -> str:
+    tabs = [("🏠", "scr_home"), ("🔔", "scr_alerts"), ("📊", "scr_report")]
+    tabbar = "".join(f'<div class="ph-tab{" on" if i == active else ""}"><span>{ic}</span>{T(k)}</div>'
+                     for i, (ic, k) in enumerate(tabs))
+    return (f'<div class="ph-col"><div class="ph"><div class="ph-notch"></div>'
+            f'<div class="ph-status"><span>{ltr(clock)}</span><span>NeuroBand</span><span>📶</span></div>'
+            f'<div class="ph-body">{inner}</div><div class="ph-tabs">{tabbar}</div></div>'
+            f'<div class="ph-cap">{T(screen_key)}</div></div>')
+
+
+def phone_home(log, cmds, row, cur, t_calib) -> str:
+    dev = device_state(cmds, cur)
+    mode = "CALIBRATION" if cur < t_calib else dev["mode"]
+    det = "CALIB" if (row.state == "CALIB" or cur < t_calib) else row.state
+    col = STATE_COLORS.get(det, CALIB_COLOR)
+    seen = log[(log.t <= cur) & (log.t >= t_calib)]
+    focus_min = (seen.state == "FOCUSED").sum() * nb.STEP_S / 60
+    fmt = lambda v, d: "–" if v is None or pd.isna(v) else f"{v:.{d}f}"
+    last = lambda k: (log.loc[log.t <= cur, k].dropna().iloc[-1]
+                      if k in log and log.loc[log.t <= cur, k].notna().any() else None)  # last valid reading
+    ok = float(row.sqi) >= nb.SQI_MIN
+    band = (f'<div class="ph-band ok">📶 {T("ph_band_ok")}</div>' if ok
+            else f'<div class="ph-band bad">⚠️ {T("ph_band_bad")}</div>')
+    if mode == "CALIBRATION":
+        banner = f'<div class="ph-banner" style="background:#ECEFF1">🧭 {T("ph_calibrating")}</div>'
+    elif mode in ("CALM_SESSION", "RECOVERY"):
+        bc = STATE_COLORS["CALM"] if mode == "CALM_SESSION" else "#8E6ACB"
+        banner = (f'<div class="ph-banner" style="background:{bc}22;color:#1A2733">'
+                  f'<div class="ph-breath" style="background:{bc}"></div>'
+                  f'<div><b>{MODE_ICONS[mode]} {T("mode_" + mode)}</b><br>{T("ph_breathe")}</div></div>')
+    else:
+        banner = ""
+    recent = log[(log.t <= cur) & (log.t > cur - 300)]
+    spark = svg_img(sparkline_svg(recent.get("stress_score", pd.Series(dtype=float)).tolist(), col),
+                    "width:100%;height:64px")
+    return (f'<div class="ph-h1">{T("ph_hello")}</div><div class="ph-sub">{ltr(mmss(cur))}</div>'
+            f'<div class="ph-ring" style="border-color:{col}"><div class="ic">{STATE_ICONS[det]}</div>'
+            f'<div class="nm" style="color:{col if det != "DISTRACTED" else "#B8860B"}">{state_name(det)}</div>'
+            f'<div class="lb">{T("ph_now")}</div></div>'
+            f'{banner}{band}'
+            f'<div class="ph-stats">'
+            f'<div><b>{ltr(fmt(last("hr"), 0))}</b><span>{T("unit_bpm")}</span></div>'
+            f'<div><b>{ltr(fmt(last("rmssd"), 0))}</b><span>HRV · ms</span></div>'
+            f'<div><b>{ltr(f"{focus_min:.0f}")}</b><span>{T("unit_min")} {T("ph_focus_min")}</span></div></div>'
+            f'<div class="ph-card"><div class="ph-lbl">{T("ph_stress_trend")}</div>{spark}</div>')
+
+
+def phone_alerts(cmds, cur) -> str:
+    done = [c for c in cmds if c["t"] <= cur][::-1]
+    if not done:
+        return f'<div class="ph-h1">{T("scr_alerts")}</div><div class="ph-empty">🔕<br>{T("ph_no_alerts")}</div>'
+    items = []
+    for i, c in enumerate(done[:6]):
+        icon, color, _ = CMD_STYLE.get(c["cmd"], ("ℹ️", "#777", "info"))
+        items.append(f'<div class="ph-note{" new" if i == 0 and cur - c["t"] <= 20 else ""}" style="border-inline-start-color:{color}">'
+                     f'<div class="ph-note-h"><span>{icon} <b>{T("cmd_" + c["cmd"])}</b></span>'
+                     f'<span class="ph-time">{ltr(mmss(c["t"]))}</span></div>'
+                     f'<div class="ph-note-b">{cmd_message(c)}</div></div>')
+    more = (f'<div class="ph-more">+{ltr(len(done) - 6)}</div>' if len(done) > 6 else "")
+    return f'<div class="ph-h1">{T("scr_alerts")} <span class="ph-badge">{ltr(len(done))}</span></div>' + "".join(items) + more
+
+
+def phone_report(log, cmds, cur, t_calib) -> str:
+    seen = log[(log.t <= cur) & (log.t >= t_calib) & log.state.isin(STATES)]
+    n = len(seen)
+    mins = {s: (seen.state == s).sum() * nb.STEP_S / 60 for s in STATES}
+    if n:
+        acc, stops = 0.0, []
+        for s in STATES:
+            f = (seen.state == s).sum() / n * 100
+            stops.append(f"{STATE_COLORS[s]} {acc:.1f}% {acc + f:.1f}%")
+            acc += f
+        donut_bg = "conic-gradient(" + ", ".join(stops) + ")"
+    else:
+        donut_bg = "#ECEFF1"
+    legend = "".join(f'<div><i style="background:{STATE_COLORS[s]}"></i>{state_name(s)}'
+                     f'<b>{ltr(f"{mins[s]:.1f}")}</b></div>' for s in STATES)
+    done = [c for c in cmds if c["t"] <= cur]
+    cnt = lambda k: sum(c["cmd"] == k for c in done)
+    learned = {}
+    for c in done:
+        if c["cmd"] == "calm_end":
+            learned[c["variant"]] = c["learned_value"]
+    if learned:
+        best = max(learned, key=learned.get)
+        learn_html = (f'<div class="ph-best">🏆 {variant_name(best)}</div>'
+                      + "".join(f'<div class="ph-row"><span>{variant_name(a)}</span><b>{num(v, "+.2f")}</b></div>'
+                                for a, v in learned.items()))
+    else:
+        learn_html = f'<div class="ph-sub">{T("ph_learning")}</div>'
+    if cnt("recovery_end"):
+        rec = T("ph_rec_done")
+    elif cnt("recovery_start"):
+        rec = T("ph_rec_running") + (f" · +{ltr(2 * cnt('recovery_extend'))} {T('unit_min')}" if cnt("recovery_extend") else "")
+    else:
+        rec = T("ph_rec_wait")
+    return (f'<div class="ph-h1">{T("ph_report_t")}</div>'
+            f'<div class="ph-card"><div class="ph-lbl">{T("ph_time_in_state")} ({T("unit_min")})</div>'
+            f'<div class="ph-donut-row"><div class="ph-donut" style="background:{donut_bg}"><div></div></div>'
+            f'<div class="ph-legend">{legend}</div></div></div>'
+            f'<div class="ph-stats">'
+            f'<div><b>{ltr(cnt("calm_start"))}</b><span>{T("ph_calm_sessions")}</span></div>'
+            f'<div><b>{ltr(cnt("focus_nudge"))}</b><span>{T("ph_nudges")}</span></div>'
+            f'<div><b>{ltr(cnt("check_fit"))}</b><span>{T("ph_fit")}</span></div></div>'
+            f'<div class="ph-card"><div class="ph-lbl">{T("ph_learned")}</div>{learn_html}</div>'
+            f'<div class="ph-card"><div class="ph-lbl">🌙 {T("ph_recovery_t")}</div><div class="ph-row"><span>{rec}</span></div></div>')
+
+
+def page_app(sim: dict):
+    log, cmds = sim["log"], sim["commands"]
+    t_calib = calib_done_t(cmds)
+    html(f'<div class="nb-section" style="margin-top:.4rem">📱 {T("app_t")}</div>')
+    st.caption(T("app_intro"))
+
+    def body(row, cur):
+        clock = mmss(cur)
+        html('<div class="ph-wrap">'
+             + phone("scr_home", 0, phone_home(log, cmds, row, cur, t_calib), clock)
+             + phone("scr_alerts", 1, phone_alerts(cmds, cur), clock)
+             + phone("scr_report", 2, phone_report(log, cmds, cur, t_calib), clock)
+             + "</div>")
+        st.caption("ℹ️ " + T("app_concept"))
+
+    replay(sim, body)
 
 
 # =============================================================================
@@ -1120,6 +1329,8 @@ def main():
         page_overview(sim, summary, real)
     elif page == "live":
         page_live(sim)
+    elif page == "app":
+        page_app(sim)
     elif page == "alerts":
         page_alerts(sim)
     elif page == "sqi":

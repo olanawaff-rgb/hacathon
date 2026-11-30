@@ -323,6 +323,43 @@ STRINGS: dict[str, dict[str, str]] = {
     "unit_bpm": {"en": "bpm", "ar": "نبضة/دقيقة"},
     "unit_ms": {"en": "ms", "ar": "ملّي ثانية"},
 
+
+    # ------------------------------------------------------ phone app page
+    "nav_app": {"en": "📱 Phone app", "ar": "📱 تطبيق الجوال"},
+    "app_t": {"en": "Companion phone app (concept)", "ar": "تطبيق الجوال المرافق (تصوّر مبدئي)"},
+    "app_intro": {
+        "en": "How the student would follow the same session on their phone. The screens are driven by the same replay clock as the Live session: press Play here or there. "
+              "The headband sends only summaries over BLE; raw brain signals never leave the device.",
+        "ar": "كيف سيتابع الطالب الجلسة نفسها على جواله. الشاشات تعمل على ساعة الإعادة نفسها في الجلسة المباشرة: اضغط تشغيل هنا أو هناك. "
+              "يرسل الحزام ملخّصات فقط عبر BLE، ولا تغادر إشارات الدماغ الخام الجهاز.",
+    },
+    "app_concept": {
+        "en": "Design concept for the judges: the app itself is not built yet. Every value on the screens comes from the replayed session.",
+        "ar": "تصميم مفاهيمي للجنة: التطبيق نفسه لم يُبنَ بعد. كل قيمة على الشاشات تأتي من الجلسة المُعادة.",
+    },
+    "scr_home": {"en": "Home", "ar": "الرئيسية"},
+    "scr_alerts": {"en": "Alerts", "ar": "التنبيهات"},
+    "scr_report": {"en": "Report", "ar": "التقرير"},
+    "ph_hello": {"en": "Study session", "ar": "جلسة المذاكرة"},
+    "ph_now": {"en": "your state now", "ar": "حالتك الآن"},
+    "ph_band_ok": {"en": "Headband connected · good signal", "ar": "الحزام متصل · الإشارة جيدة"},
+    "ph_band_bad": {"en": "Weak signal · adjust the headband", "ar": "إشارة ضعيفة · عدّل وضع الحزام"},
+    "ph_breathe": {"en": "Breathe with the vibration", "ar": "تنفّس مع إيقاع الاهتزاز"},
+    "ph_calibrating": {"en": "Learning your personal baseline…", "ar": "يتعرّف على خط الأساس الخاص بك…"},
+    "ph_focus_min": {"en": "focused", "ar": "تركيز"},
+    "ph_stress_trend": {"en": "Stress, last 5 min", "ar": "التوتر في آخر 5 دقائق"},
+    "ph_no_alerts": {"en": "No alerts yet", "ar": "لا توجد تنبيهات بعد"},
+    "ph_report_t": {"en": "Session so far", "ar": "الجلسة حتى الآن"},
+    "ph_time_in_state": {"en": "Time in each state", "ar": "الوقت في كل حالة"},
+    "ph_calm_sessions": {"en": "calm sessions", "ar": "جلسات تهدئة"},
+    "ph_nudges": {"en": "focus nudges", "ar": "تنبيهات تركيز"},
+    "ph_fit": {"en": "fit alerts", "ar": "تنبيهات الحزام"},
+    "ph_learned": {"en": "What calms you best", "ar": "ما يهدّئك أكثر"},
+    "ph_learning": {"en": "Still learning, no calm session yet", "ar": "ما زال يتعلّم، لا توجد جلسة تهدئة بعد"},
+    "ph_recovery_t": {"en": "Recovery", "ar": "الاستشفاء"},
+    "ph_rec_running": {"en": "In progress", "ar": "جارٍ الآن"},
+    "ph_rec_done": {"en": "Back to baseline ✓", "ar": "عدت إلى خط الأساس ✓"},
+    "ph_rec_wait": {"en": "Starts when you finish studying", "ar": "يبدأ عند انتهاء المذاكرة"},
     # --------------------------------------------------------- alerts page
     "al_t": {"en": "Alerts & device commands", "ar": "التنبيهات وأوامر الجهاز"},
     "al_intro": {

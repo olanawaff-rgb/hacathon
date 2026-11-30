@@ -29,7 +29,8 @@ Results (`figures/6_sqi_real_ppg.png`, `figures/7_sqi_with_vs_without.png`):
 ## Dashboard
 A bilingual (Arabic | English) presentation dashboard built on top of `neuroband_analysis.py`
 (the algorithm is imported unchanged). Pages: overview, live session replay (play / pause, 1x–60x,
-headband mock-up, SQI gauges, pop-up alerts), alerts & device commands, signal quality (with vs without SQI),
+headband mock-up, SQI gauges, pop-up alerts), a companion phone-app concept (home, alerts and report
+screens driven by the same replay clock), alerts & device commands, signal quality (with vs without SQI),
 personalisation & recovery, validation on real data, and the honesty note.
 
 ```bash
