@@ -26,6 +26,23 @@ Results (`figures/6_sqi_real_ppg.png`, `figures/7_sqi_with_vs_without.png`):
 - **Same slip with SQI:** 0 false stress windows and HR stays at 73 bpm. AF8 is dropped and the user gets a `check_fit` alert.
 - `system_architecture.png` / `.pdf` — system architecture diagram
 
+## Dashboard
+A bilingual (Arabic | English) presentation dashboard built on top of `neuroband_analysis.py`
+(the algorithm is imported unchanged). Pages: overview, live session replay (play / pause, 1x–60x,
+headband mock-up, SQI gauges, pop-up alerts), alerts & device commands, signal quality (with vs without SQI),
+personalisation & recovery, validation on real data, and the honesty note.
+
+```bash
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+- Open ready for the stage: `http://localhost:8501/?lang=ar&present=1` (or `lang=en`; `&page=live` opens the live replay).
+- **Presentation mode** (toggle at the top) hides the sidebar and enlarges text and charts.
+- All text lives in `i18n.py`; every number comes from the code or `summary.json`.
+- Results are cached on disk, so later starts are fast and work offline. If the real-data download
+  is unavailable, the validation numbers fall back to `summary.json`.
+
 ## Run
 ```bash
 pip install -r requirements.txt
