@@ -36,6 +36,7 @@ Hackathon prototype for a headband that reads EEG + PPG, detects the user's stat
 ## Contents
 - `neuroband_analysis.py` — full pipeline: real-data PPG check, signal cleaning, personal baseline, state engine, closed loop
 - `figures/` — generated results and `summary.json`
+- `app.py`, `i18n.py`, `assets/`, `data/` — bilingual (AR/EN) Streamlit dashboard (see below)
 - `system_architecture.png` / `.pdf` — system architecture diagram
 
 ## Signal Quality Index (SQI)
@@ -62,6 +63,15 @@ python neuroband_analysis.py                 # full demo, figures in ./figures
 python neuroband_analysis.py --no-real       # skip the real-PPG download
 python neuroband_analysis.py --muse rec.csv  # replay a Mind Monitor CSV
 python neuroband_analysis.py --no-ablation   # skip the 'without SQI' comparison run
+```
+
+## Dashboard · لوحة العرض
+A bilingual (Arabic | English) presentation dashboard built on `neuroband_analysis.py` (the algorithm is imported unchanged), styled after the BASIRA app design. Pages: live session replay, signal quality (with vs without SQI), personalisation & recovery, validation on real data, and the honesty note.
+
+```bash
+pip install -r requirements.txt
+streamlit run app.py          # opens at http://localhost:8501/?lang=ar&present=1
+python precompute.py          # refresh the cached results in data/ after changing the algorithm
 ```
 
 > Note: the closed-loop demo uses a simulated user; part 1 uses a real ECG+PPG recording. Not a clinical validation.

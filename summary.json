@@ -1,0 +1,148 @@
+{
+  "real_ppg_check": {
+    "hr_mae_bpm": 0.25,
+    "rmssd_mae_ms": 9.4,
+    "rmssd_5min_ppg_ms": 39.2,
+    "rmssd_5min_ecg_ms": 44.3,
+    "sqi_test": {
+      "note": "real NeuroKit2 PPG + synthetic motion artifacts on 4 x 15 s; ECG = reference",
+      "beats_in_artifacts_flagged_bad": 0.83,
+      "clean_beats_wrongly_flagged_bad": 0.01,
+      "hr_mae_without_sqi_bpm": 1.01,
+      "hr_mae_with_sqi_bpm": 0.45,
+      "rmssd_mae_without_sqi_ms": 19.1,
+      "rmssd_mae_with_sqi_ms": 13.3,
+      "windows_kept_with_sqi": "25/25"
+    }
+  },
+  "events": {
+    "stress_episodes": [
+      {
+        "window_min": [
+          12.0,
+          15.5
+        ],
+        "detected": true,
+        "delay_s": 50
+      },
+      {
+        "window_min": [
+          18.0,
+          21.5
+        ],
+        "detected": true,
+        "delay_s": 54
+      }
+    ],
+    "calm_sessions_outside_stress_windows": 0,
+    "mind_wandering_detected_after_s": 14,
+    "nudges_during_wandering": 3,
+    "nudges_elsewhere_while_studying": 4
+  },
+  "window_level_agreement_note": "2-s windows vs the simulator's hidden state; transitions and fatigue blur the labels",
+  "window_level": {
+    "agreement_with_virtual_truth": 0.49,
+    "per_state_recall": {
+      "CALM": 0.45,
+      "FOCUSED": 0.43,
+      "DISTRACTED": 1.0,
+      "STRESS": 0.75
+    },
+    "mean_fraction_of_signal_rejected_as_artifact": 0.19
+  },
+  "calm_episodes": [
+    {
+      "start": 770.0,
+      "arm": "breath_haptic",
+      "score_before": 4.87,
+      "score_after_90s": 5.76,
+      "reward_per_min": -0.59,
+      "low_sqi_fraction": 0.11,
+      "learned": true,
+      "end": 1010.0
+    },
+    {
+      "start": 1134.0,
+      "arm": "breath_haptic_audio",
+      "score_before": 5.06,
+      "score_after_90s": 3.27,
+      "reward_per_min": 1.19,
+      "low_sqi_fraction": 0.06,
+      "learned": true,
+      "end": 1262.0
+    },
+    {
+      "start": 1292.0,
+      "arm": "breath_haptic_audio",
+      "score_before": 5.01,
+      "score_after_90s": 1.94,
+      "reward_per_min": 2.04,
+      "low_sqi_fraction": 0.07,
+      "learned": true,
+      "end": 1384.0
+    }
+  ],
+  "learned_intervention_values": {
+    "breath_haptic": -0.59,
+    "breath_haptic_audio": 1.62
+  },
+  "recovery_checks": [
+    {
+      "t": 1862.0,
+      "z_rmssd": -1.12,
+      "z_alpha": -0.85,
+      "stress_score": 0.38,
+      "recovered": false
+    },
+    {
+      "t": 1982.0,
+      "z_rmssd": -0.22,
+      "z_alpha": -1.17,
+      "stress_score": 0.55,
+      "recovered": false
+    },
+    {
+      "t": 2102.0,
+      "z_rmssd": -0.32,
+      "z_alpha": -0.48,
+      "stress_score": 0.47,
+      "recovered": true
+    }
+  ],
+  "device_commands": 20,
+  "signal_quality": {
+    "mean_sqi": 0.75,
+    "fraction_of_windows_below_threshold": 0.11,
+    "windows_with_a_dropped_eeg_channel": 46,
+    "check_fit_alerts": [
+      {
+        "t_min": 24.4,
+        "sensors": [
+          "AF8",
+          "PPG"
+        ]
+      }
+    ],
+    "calm_episodes_not_learned_from": 0
+  },
+  "headband_slip_24_to_25.5_min": {
+    "with_sqi": {
+      "windows_labelled_stress": 0,
+      "windows_total": 45,
+      "max_heart_rate_bpm": 73.0,
+      "false_calm_sessions": 0,
+      "check_fit_alerts": 1
+    },
+    "without_sqi": {
+      "windows_labelled_stress": 28,
+      "windows_total": 45,
+      "max_heart_rate_bpm": 139.0,
+      "false_calm_sessions": 1,
+      "check_fit_alerts": 0
+    }
+  },
+  "learned_intervention_values_without_sqi": {
+    "breath_haptic": -0.58,
+    "breath_haptic_audio": 0.98
+  }
+}
