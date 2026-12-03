@@ -1,5 +1,5 @@
 """
-NeuroBand — signal analysis & closed-loop prototype
+BASIRA (بصيرة) — signal analysis & closed-loop prototype
 ====================================================
 
 What this script shows (for the hackathon prototype file):
