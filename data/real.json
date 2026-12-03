@@ -1,0 +1,16 @@
+{
+ "hr_mae_bpm": 0.25,
+ "rmssd_mae_ms": 9.4,
+ "rmssd_5min_ppg_ms": 39.2,
+ "rmssd_5min_ecg_ms": 44.3,
+ "sqi_test": {
+  "note": "real NeuroKit2 PPG + synthetic motion artifacts on 4 x 15 s; ECG = reference",
+  "beats_in_artifacts_flagged_bad": 0.83,
+  "clean_beats_wrongly_flagged_bad": 0.01,
+  "hr_mae_without_sqi_bpm": 1.01,
+  "hr_mae_with_sqi_bpm": 0.45,
+  "rmssd_mae_without_sqi_ms": 19.1,
+  "rmssd_mae_with_sqi_ms": 13.3,
+  "windows_kept_with_sqi": "25/25"
+ }
+}

@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import contextlib
 import io
+import gzip
 import json
 import os
 import re
@@ -85,9 +86,20 @@ st.set_page_config(page_title="BASIRA · بصيرة", page_icon="👁️", layou
 # =============================================================================
 # Data (cached on disk, so the app opens fast and works offline)
 # =============================================================================
-@st.cache_data(show_spinner=False, persist="disk")
+DATA_DIR = HERE / "data"
+
+
+@st.cache_data(show_spinner=False)
 def load_sim(use_sqi: bool) -> dict:
-    """One full closed-loop run of the unchanged algorithm."""
+    """One full closed-loop run of the unchanged algorithm.
+    Read from data/ (written by precompute.py) so the app opens in seconds;
+    only if that file is missing is the simulation run live."""
+    pre = DATA_DIR / ("sim_sqi.json.gz" if use_sqi else "sim_nosqi.json.gz")
+    if pre.exists():
+        with gzip.open(pre, "rt", encoding="utf-8") as f:
+            d = json.load(f)
+        d["log"] = pd.DataFrame(d["log"])
+        return d
     res = nb.run_closed_loop(use_sqi=use_sqi, verbose=False)
     log = pd.DataFrame(res["log"])
     return {
@@ -100,10 +112,13 @@ def load_sim(use_sqi: bool) -> dict:
     }
 
 
-@st.cache_data(show_spinner=False, persist="disk")
+@st.cache_data(show_spinner=False)
 def load_real() -> dict:
     """PPG-vs-ECG check on the real NeuroKit2 recording (needs the download once).
-    Raises on failure, so a failure is never cached."""
+    Read from data/real.json when present. Raises on failure, so a failure is never cached."""
+    pre = DATA_DIR / "real.json"
+    if pre.exists():
+        return json.loads(pre.read_text(encoding="utf-8"))
     FIG_DIR.mkdir(exist_ok=True)
     nb.OUT_DIR = str(FIG_DIR)
     with contextlib.redirect_stdout(io.StringIO()):

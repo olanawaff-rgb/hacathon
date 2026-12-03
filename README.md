@@ -54,3 +54,6 @@ python neuroband_analysis.py --no-ablation   # skip the 'without SQI' comparison
 ```
 
 > Note: the closed-loop demo uses a simulated user; part 1 uses a real ECG+PPG recording. Not a clinical validation.
+
+### Fast start
+The dashboard reads pre-computed results from `data/` (made by `python precompute.py`), so it opens in seconds. Re-run `precompute.py` after changing `neuroband_analysis.py`.
