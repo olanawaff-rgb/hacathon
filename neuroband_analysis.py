@@ -1152,5 +1152,19 @@ def main():
     print(f"\nFigures written to ./{OUT_DIR}/")
 
 
+def _running_in_streamlit():
+    try:
+        from streamlit.runtime import exists
+        return exists()
+    except Exception:
+        return False
+
+
 if __name__ == "__main__":
-    main()
+    if _running_in_streamlit():
+        # Deployed with this file as the Streamlit entry point: show the dashboard
+        # instead of running the slow command-line pipeline.
+        import runpy
+        runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), "app.py"), run_name="__main__")
+    else:
+        main()
