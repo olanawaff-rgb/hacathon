@@ -1,5 +1,5 @@
 """
-All user-facing text of the NeuroBand dashboard, in English and Arabic.
+All user-facing text of the BASIRA (بصيرة) dashboard, in English and Arabic.
 
 Every label, title, alert, tooltip and explanation lives in STRINGS.
 `app.py` never hard-codes visible text; it calls `tr(key, lang, **values)`.
@@ -13,7 +13,8 @@ LANGS = ("ar", "en")
 
 STRINGS: dict[str, dict[str, str]] = {
     # ------------------------------------------------------------------ app
-    "app_title": {"en": "NeuroBand", "ar": "نيوروباند NeuroBand"},
+    "app_title": {"en": "BASIRA", "ar": "بصيرة BASIRA"},
+    "brand_short": {"en": "BASIRA", "ar": "بصيرة"},
     "app_tagline": {
         "en": "A headband that reads your brain and heart, and helps you stay calm and focused while you study",
         "ar": "حزام رأس يقرأ إشارات دماغك وقلبك ويساعدك على الهدوء والتركيز أثناء المذاكرة",
@@ -26,8 +27,8 @@ STRINGS: dict[str, dict[str, str]] = {
     },
     "nav_label": {"en": "Section", "ar": "القسم"},
     "loading": {
-        "en": "Running the NeuroBand pipeline (first start only, then cached)…",
-        "ar": "جارٍ تشغيل خوارزمية نيوروباند (في أول تشغيل فقط، ثم تُحفظ النتائج)…",
+        "en": "Running the BASIRA pipeline (first start only, then cached)…",
+        "ar": "جارٍ تشغيل خوارزمية بصيرة (في أول تشغيل فقط، ثم تُحفظ النتائج)…",
     },
     "loading_real": {
         "en": "Re-checking the PPG detector on the real NeuroKit2 recording…",
@@ -384,8 +385,8 @@ STRINGS: dict[str, dict[str, str]] = {
     "sq_what_t": {"en": "What is it, in simple words?", "ar": "ما هو بكلمات بسيطة؟"},
     "sq_what": {
         "en": "A headband slides, an electrode dries out, a sensor lifts off the skin. Before trusting a single number, "
-              "NeuroBand asks: “does this signal still look like a brain and a heart?” Every {step:g}-second window gets a score from 0 (unusable) to 1 (clean).",
-        "ar": "قد ينزلق الحزام أو يجفّ أحد الأقطاب أو يرتفع المستشعر عن الجلد. قبل أن يثق نيوروباند بأي رقم يسأل: "
+              "BASIRA asks: “does this signal still look like a brain and a heart?” Every {step:g}-second window gets a score from 0 (unusable) to 1 (clean).",
+        "ar": "قد ينزلق الحزام أو يجفّ أحد الأقطاب أو يرتفع المستشعر عن الجلد. قبل أن يثق نظام بصيرة بأي رقم يسأل: "
               "«هل ما زالت هذه الإشارة تشبه إشارة دماغ وقلب حقيقيين؟» تحصل كل نافذة مدتها {step:g} ث على درجة من 0 (غير صالحة) إلى 1 (نظيفة).",
     },
     "sq_eeg": {

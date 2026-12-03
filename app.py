@@ -1,5 +1,5 @@
 """
-NeuroBand: bilingual (Arabic / English) presentation dashboard.
+BASIRA (بصيرة): bilingual (Arabic / English) presentation dashboard.
 
 Run:  streamlit run app.py
 
@@ -70,7 +70,7 @@ SVG_ANIM = """
 """
 TICK_S = 1.0          # live replay refresh period (wall-clock seconds)
 
-st.set_page_config(page_title="NeuroBand", page_icon="🧠", layout="wide",
+st.set_page_config(page_title="BASIRA · بصيرة", page_icon="🧠", layout="wide",
                    initial_sidebar_state="expanded")
 
 
@@ -382,6 +382,7 @@ h1, h2, h3 { letter-spacing: 0 !important; }
 .ph-tab.on { color: #C62828; font-weight: 800; }
 .ph-tab.on span { filter: none; opacity: 1; }
 .ph-cap { margin-top: 12px; font-weight: 800; font-size: 1.05rem; color: #37474F; }
+.ph-brand { font-size: 12px; font-weight: 800; color: #C62828; letter-spacing: .04em; margin: -4px 0 4px 0; }
 .ph-h1 { font-size: 19px; font-weight: 800; margin-bottom: 2px; }
 .ph-sub { font-size: 12px; color: #78909C; margin-bottom: 8px; }
 .ph-ring { width: 150px; height: 150px; border-radius: 50%; border: 10px solid #ccc; margin: 6px auto 10px auto; background: #fff;
@@ -898,8 +899,8 @@ def phone(screen_key: str, active: int, inner: str, clock: str) -> str:
     tabbar = "".join(f'<div class="ph-tab{" on" if i == active else ""}"><span>{ic}</span>{T(k)}</div>'
                      for i, (ic, k) in enumerate(tabs))
     return (f'<div class="ph-col"><div class="ph"><div class="ph-notch"></div>'
-            f'<div class="ph-status"><span>{ltr(clock)}</span><span>NeuroBand</span><span>📶</span></div>'
-            f'<div class="ph-body">{inner}</div><div class="ph-tabs">{tabbar}</div></div>'
+            f'<div class="ph-status"><span>{ltr(clock)}</span><span></span><span>📶</span></div>'
+            f'<div class="ph-body"><div class="ph-brand">👁️ {T("brand_short")}</div>{inner}</div><div class="ph-tabs">{tabbar}</div></div>'
             f'<div class="ph-cap">{T(screen_key)}</div></div>')
 
 
