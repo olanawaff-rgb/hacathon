@@ -493,7 +493,7 @@ def header():
     with c1:
         logo = asset_uri(ORB_FILES["FOCUSED"])
         img = f'<img src="{logo}" alt=""/>' if logo else ""
-        html(f'<div class="nb-hero">{img}<div><h1>{T("app_title")}</h1><p>{T("app_tagline")}</p></div></div>')
+        html(f'<div class="nb-hero">{img}<div><h1>{T("app_title")}</h1><p>{T("app_tagline")} · <b style="color:var(--ink);font-weight:600">{T("app_motto")}</b></p></div></div>')
     with c2:
         st.segmented_control(T("lang_label"), options=["ar", "en"], key="lang",
                              format_func=lambda x: {"ar": "عربي", "en": "English"}[x],
@@ -1043,13 +1043,25 @@ def page_valid(real: dict, real_live: bool, summary: dict):
 # =============================================================================
 # Page 7: Honesty note
 # =============================================================================
-def page_honesty():
+def page_honesty(summary: dict):
     html(f'<div class="nb-section" style="margin-top:.4rem">{T("ho_t")}</div>')
     html(f'<div class="nb-honest" style="--c:{STATE_COLORS["DISTRACTED"]}">'
          f'<h3>🧪 {T("ho_sim_t")}</h3><p>{md_bold(T("ho_sim"))}</p></div>')
     html(f'<div class="nb-honest" style="--c:{STATE_COLORS["CALM"]}">'
          f'<h3>📈 {T("ho_real_t")}</h3><p>{md_bold(T("ho_real"))}</p></div>')
     html(f'<div class="nb-honest" style="--c:{STATE_COLORS["FOCUSED"]}">'
+         f'<h3>🧭 {T("ho_clues_t")}</h3><p>{T("ho_clues")}</p></div>')
+    html(f'<div class="nb-honest" style="--c:{RECOVERY_COLOR}">'
+         f'<h3>🔒 {T("ho_safe_t")}</h3><p>{T("ho_safe")}</p></div>')
+    wl = summary.get("window_level")
+    if wl:
+        html(f'<div class="nb-section">{T("ho_next_t")}</div>')
+        cards_row([
+            card(T("ho_next_agree"), ltr(f'{wl["agreement_with_virtual_truth"]:.0%}'), T("ho_next_agree_sub"), STATE_COLORS["DISTRACTED"]),
+            card(T("ho_next_art"), ltr(f'{wl["mean_fraction_of_signal_rejected_as_artifact"]:.0%}'), T("ho_next_art_sub"), ALERT_COLOR),
+            card(T("ho_next_focus"), ltr(f'{wl["per_state_recall"]["FOCUSED"]:.0%}'), T("ho_next_focus_sub"), STATE_COLORS["FOCUSED"]),
+        ])
+    html(f'<div class="nb-honest" style="--c:{STATE_COLORS["STRESS"]}">'
          f'<h3>🎧 {T("ho_muse_t")}</h3><p>{T("ho_muse")}</p></div>')
     st.code("python neuroband_analysis.py --muse rec.csv", language="bash")
     st.caption(T("ho_numbers"))
@@ -1083,7 +1095,7 @@ def main():
     elif page == "valid":
         page_valid(real, real_live, summary)
     elif page == "honesty":
-        page_honesty()
+        page_honesty(summary)
     else:
         page_live(sim)
 

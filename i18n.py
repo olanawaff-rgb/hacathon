@@ -12,6 +12,18 @@ from __future__ import annotations
 LANGS = ("ar", "en")
 
 STRINGS: dict[str, dict[str, str]] = {
+    'app_motto': {'en': 'Sense · Adapt · Restore', 'ar': 'استشعار · تكيّف · استعادة'},
+    'ho_clues_t': {'en': 'Signals are clues, not diagnoses', 'ar': 'الإشارات دلائل، لا تشخيص'},
+    'ho_clues': {'en': 'No single frequency band defines a mental state. A personal baseline is more informative than a universal threshold, and BASIRA waits when the signal is not trustworthy.', 'ar': 'لا يوجد نطاق ترددي واحد يحدّد الحالة الذهنية. خط الأساس الشخصي أدقّ من أي حدّ عام، وبصيرة تنتظر عندما لا تكون الإشارة موثوقة.'},
+    'ho_safe_t': {'en': 'Privacy and safety by design', 'ar': 'الخصوصية والسلامة منذ التصميم'},
+    'ho_safe': {'en': 'Wellness support, not a medical diagnostic or treatment device. Target: on-device processing with no raw cloud upload (the prototype currently runs in Python). The user can always stop; sessions are bounded. No clinical efficacy claims before formal human trials.', 'ar': 'دعم للعافية، وليس جهازًا طبيًا للتشخيص أو العلاج. الهدف معالجة داخل الجهاز دون رفع البيانات الخام إلى السحابة (النموذج الأولي يعمل حاليًا ببايثون). يستطيع المستخدم الإيقاف دائمًا، والجلسات محدودة المدة. لا ادّعاءات بفعالية سريرية قبل تجارب بشرية رسمية.'},
+    'ho_next_t': {'en': 'Next engineering priorities', 'ar': 'أولويات التطوير القادمة'},
+    'ho_next_agree': {'en': 'State agreement', 'ar': 'تطابق الحالة'},
+    'ho_next_agree_sub': {'en': '→ train on diverse, unseen users', 'ar': '← التدريب على مستخدمين متنوعين وجدد'},
+    'ho_next_art': {'en': 'Signal rejected as artifact', 'ar': 'إشارة مستبعدة كتشويش'},
+    'ho_next_art_sub': {'en': '→ upgrade SQI for motion and blink noise', 'ar': '← تطوير مؤشر الجودة لضجيج الحركة والرمش'},
+    'ho_next_focus': {'en': 'Focus recall', 'ar': 'اكتشاف التركيز'},
+    'ho_next_focus_sub': {'en': '→ smarter nudges with uncertainty handling', 'ar': '← تنبيهات أذكى تتعامل مع عدم اليقين'},
     'app_title': {'en': 'BASIRA', 'ar': 'بصيرة BASIRA'},
     'm_slip_sub': {'en': 'without SQI → with SQI', 'ar': 'بدون مؤشر الجودة ← مع مؤشر الجودة'},
     'brand_short': {'en': 'BASIRA', 'ar': 'بصيرة'},
