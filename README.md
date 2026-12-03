@@ -28,17 +28,17 @@ Results (`figures/6_sqi_real_ppg.png`, `figures/7_sqi_with_vs_without.png`):
 
 ## Dashboard
 A bilingual (Arabic | English) presentation dashboard built on top of `neuroband_analysis.py`
-(the algorithm is imported unchanged). Pages: overview, live session replay (play / pause, 1x–60x,
-headband mock-up, SQI gauges, pop-up alerts), a companion phone-app concept (home, alerts and report
-screens driven by the same replay clock), alerts & device commands, signal quality (with vs without SQI),
-personalisation & recovery, validation on real data, and the honesty note.
+(the algorithm is imported unchanged), styled after the BASIRA app design (state colours, orb, Alexandria /
+Poppins / Doto fonts). It opens on the live session replay (play / pause, 1x–60x, state orb, headband mock-up,
+SQI gauges, pop-up alerts); the other pages are signal quality (with vs without SQI), personalisation & recovery,
+validation on real data, and the honesty note. The orb images in `assets/` are exported from the app design.
 
 ```bash
 pip install -r requirements.txt
 streamlit run app.py
 ```
 
-- Open ready for the stage: `http://localhost:8501/?lang=ar&present=1` (or `lang=en`; `&page=live` opens the live replay).
+- Open ready for the stage: `http://localhost:8501/?lang=ar&present=1` (or `lang=en`).
 - **Presentation mode** (toggle at the top) hides the sidebar and enlarges text and charts.
 - All text lives in `i18n.py`; every number comes from the code or `summary.json`.
 - Results are cached on disk, so later starts are fast and work offline. If the real-data download
